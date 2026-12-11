@@ -1,5 +1,5 @@
 name: Generar Control TV APK
-on:
+'on':
   workflow_dispatch:
   push:
     paths:
@@ -8,14 +8,12 @@ permissions:
   contents: read
 jobs:
   compilar:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
@@ -165,3 +163,4 @@ jobs:
           name: Control-TV-APK
           path: proyecto/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
